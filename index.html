@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KODBANK — Premium Digital Banking</title>
+    <meta name="description"
+        content="KODBANK — Your premium digital banking experience. Check balance, transfer money securely." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ============================================================
+   KODBANK — Premium Banking App Styles
+   Dark Glassmorphism Design System
+   ============================================================ */
+
+        /* ---------- CSS Variables / Tokens ---------- */
+        :root {
+            --bg-from: #0f0f23;
+            --bg-to: #2a1a4e;
+            --accent-primary: #7c3aed;
+            --accent-secondary: #a855f7;
+            --accent-gold: #f59e0b;
+            --green-glow: #10b981;
+            --red-error: #ef4444;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-hover: rgba(255, 255, 255, 0.09);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.65);
+            --text-muted: rgba(255, 255, 255, 0.35);
+            --blur: blur(20px);
+            --radius-card: 24px;
+            --radius-btn: 14px;
+            --radius-input: 12px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        /* ---------- Reset ---------- */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font);
+            background: linear-gradient(135deg, var(--bg-from) 0%, var(--bg-to) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ---------- Particle Canvas ---------- */
+        #particle-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ---------- App Shell ---------- */
+        #root {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 24px 16px 48px;
+        }
+
+        /* ---------- Header ---------- */
+        .kb-header {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            padding: 0 4px;
+        }
+
+        .kb-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .kb-logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.5), 0 0 60px rgba(124, 58, 237, 0.2);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(124, 58, 237, 0.5), 0 0 60px rgba(124, 58, 237, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(168, 85, 247, 0.8), 0 0 80px rgba(168, 85, 247, 0.35);
+            }
+        }
+
+        .kb-logo-text {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #ffffff 0%, #a855f7 50%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.6));
+        }
+
+        .kb-header-badge {
+            padding: 6px 12px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #10b981;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* ---------- Main Card ---------- */
+        .kb-card {
+            width: 100%;
+            max-width: 480px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-card);
+            padding: 32px 28px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+                0 1px 0 rgba(255, 255, 255, 0.1) inset,
+                0 -1px 0 rgba(0, 0, 0, 0.2) inset;
+        }
+
+        /* ---------- Tab Navigation ---------- */
+        .kb-tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 14px;
+            padding: 4px;
+            margin-bottom: 32px;
+            gap: 4px;
+        }
+
+        .kb-tab {
+            flex: 1;
+            padding: 12px 8px;
+            border: none;
+            border-radius: 10px;
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            color: var(--text-secondary);
+            background: transparent;
+            letter-spacing: 0.2px;
+        }
+
+        .kb-tab:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .kb-tab.active {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+        }
+
+        /* ---------- Section Heading ---------- */
+        .kb-section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .kb-section-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        /* ---------- PIN Section ---------- */
+        .kb-pin-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            text-align: center;
+            display: block;
+        }
+
+        .kb-pin-dots {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kb-pin-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            background: transparent;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kb-pin-dot.filled {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            border-color: #a855f7;
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+            animation: dotFill 0.2s ease;
+        }
+
+        @keyframes dotFill {
+            0% {
+                transform: scale(0.5);
+                opacity: 0.5;
+            }
+
+            60% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ---------- Keypad ---------- */
+        .kb-keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .kb-key {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 64px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            font-family: var(--font);
+            font-size: 22px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .kb-key:hover {
+            background: rgba(124, 58, 237, 0.15);
+            border-color: rgba(168, 85, 247, 0.4);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.2);
+        }
+
+        .kb-key:active {
+            transform: scale(0.94);
+            background: rgba(124, 58, 237, 0.25);
+        }
+
+        .kb-key.key-delete {
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+
+        /* ---------- Buttons ---------- */
+        .kb-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: var(--radius-btn);
+            font-family: var(--font);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kb-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .kb-btn:hover::before {
+            opacity: 1;
+        }
+
+        .kb-btn-primary {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            color: #fff;
+            box-shadow: 0 4px 24px rgba(124, 58, 237, 0.45);
+        }
+
+        .kb-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.6);
+        }
+
+        .kb-btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .kb-btn-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .kb-btn-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+            border: 1px solid var(--glass-border);
+            margin-top: 12px;
+        }
+
+        .kb-btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ---------- Error / Shake ---------- */
+        .shake {
+            animation: shakeIt 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        @keyframes shakeIt {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10% {
+                transform: translateX(-8px) rotate(-1deg);
+            }
+
+            20% {
+                transform: translateX(8px) rotate(1deg);
+            }
+
+            30% {
+                transform: translateX(-8px) rotate(-1deg);
+            }
+
+            40% {
+                transform: translateX(8px) rotate(1deg);
+            }
+
+            50% {
+                transform: translateX(-5px);
+            }
+
+            60% {
+                transform: translateX(5px);
+            }
+
+            70% {
+                transform: translateX(-3px);
+            }
+
+            80% {
+                transform: translateX(3px);
+            }
+        }
+
+        .kb-error-msg {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--red-error);
+            margin-top: 12px;
+            padding: 10px 16px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 10px;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        /* ---------- Balance Card ---------- */
+        .kb-balance-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(5, 150, 105, 0.06));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: balanceReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.15), 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kb-balance-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.4), transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        @keyframes balanceReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+                filter: blur(8px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .kb-balance-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #10b981;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .kb-balance-amount {
+            font-size: 42px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1.5px;
+            line-height: 1;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                text-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+            }
+
+            50% {
+                text-shadow: 0 0 50px rgba(16, 185, 129, 0.8), 0 0 80px rgba(16, 185, 129, 0.3);
+            }
+        }
+
+        .kb-balance-sub {
+            font-size: 12px;
+            color: rgba(16, 185, 129, 0.7);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---------- Confetti ---------- */
+        .kb-confetti-wrapper {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            top: -20px;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            animation: confettiFall linear both;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotateZ(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotateZ(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ---------- Account Rows ---------- */
+        .kb-account-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            margin-bottom: 12px;
+        }
+
+        .kb-account-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .kb-account-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+        }
+
+        /* ---------- Transfer Form ---------- */
+        .kb-transfer-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .kb-transfer-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            font-size: 22px;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(124, 58, 237, 0.1));
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .kb-input-group {
+            margin-bottom: 18px;
+        }
+
+        .kb-input-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .kb-input {
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: var(--radius-input);
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            font-family: var(--font);
+            font-size: 15px;
+            font-weight: 500;
+            outline: none;
+            transition: all var(--transition);
+            appearance: none;
+        }
+
+        .kb-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .kb-input:focus {
+            border-color: rgba(168, 85, 247, 0.6);
+            background: rgba(124, 58, 237, 0.06);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1), 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .kb-input-prefix {
+            position: relative;
+        }
+
+        .kb-input-prefix .prefix-symbol {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        .kb-input-prefix .kb-input {
+            padding-left: 34px;
+        }
+
+        /* ---------- Success ---------- */
+        .kb-success-card {
+            text-align: center;
+            padding: 32px 20px;
+            animation: fadeInUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .kb-success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.1));
+            border: 2px solid rgba(16, 185, 129, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 20px;
+            animation: successPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.1s;
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.3);
+        }
+
+        @keyframes successPop {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .kb-success-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #10b981;
+            margin-bottom: 8px;
+        }
+
+        .kb-success-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .kb-success-amount {
+            font-size: 32px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1px;
+            margin: 16px 0;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .kb-success-ref {
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .kb-success-ref span {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* ---------- Divider ---------- */
+        .kb-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            margin: 28px 0;
+        }
+
+        /* ---------- Footer ---------- */
+        .kb-footer {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .kb-footer-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        .kb-footer-text span {
+            color: var(--accent-secondary);
+            font-weight: 600;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 520px) {
+            #root {
+                padding: 16px 12px 40px;
+            }
+
+            .kb-card {
+                padding: 24px 18px;
+            }
+
+            .kb-balance-amount {
+                font-size: 34px;
+            }
+
+            .kb-key {
+                height: 56px;
+                font-size: 20px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            #root {
+                padding: 40px 16px 60px;
+            }
+
+            .kb-header {
+                margin-bottom: 40px;
+            }
+
+            .kb-card {
+                padding: 40px 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particle-canvas"></canvas>
+    <div id="root"></div>
+
+    <!-- React 18 -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel Standalone for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        /* ============================================================
+           KODBANK — React App
+           PIN: 1234  |  Balance: ₹1,00,000
+           ============================================================ */
+
+        const { useState, useEffect, useRef, useCallback } = React;
+
+        // ─── Constants ────────────────────────────────────────────────
+        const CORRECT_PIN = '1234';
+        const BALANCE_INR = '₹1,00,000';
+        const ACCOUNT_NO = '•••• •••• 4521';
+        const IFSC_CODE = 'KODB0001234';
+        const KEYPAD_ROWS = [
+            ['1', '2', '3'],
+            ['4', '5', '6'],
+            ['7', '8', '9'],
+            ['✕', '0', '⌫'],
+        ];
+
+        const rand = (min, max) => Math.random() * (max - min) + min;
+
+        // ─── Floating Particle Background ────────────────────────────
+        function useParticles() {
+            useEffect(() => {
+                const canvas = document.getElementById('particle-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                let width, height, particles, animId;
+                const COLORS = ['#7c3aed', '#a855f7', '#6366f1', '#8b5cf6', '#c4b5fd'];
+
+                class Particle {
+                    constructor() { this.reset(true); }
+                    reset(random) {
+                        this.x = rand(0, width);
+                        this.y = random ? rand(0, height) : height + 10;
+                        this.r = rand(1, 3);
+                        this.vx = rand(-0.3, 0.3);
+                        this.vy = -rand(0.2, 0.6);
+                        this.alpha = rand(0.15, 0.5);
+                        this.color = COLORS[Math.floor(rand(0, COLORS.length))];
+                    }
+                    update() { this.x += this.vx; this.y += this.vy; if (this.y < -10) this.reset(false); }
+                    draw() {
+                        ctx.save();
+                        ctx.globalAlpha = this.alpha;
+                        ctx.fillStyle = this.color;
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                function init() {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                    particles = Array.from({ length: 90 }, () => new Particle());
+                }
+                function loop() {
+                    ctx.clearRect(0, 0, width, height);
+                    particles.forEach(p => { p.update(); p.draw(); });
+                    animId = requestAnimationFrame(loop);
+                }
+                init(); loop();
+                window.addEventListener('resize', init);
+                return () => { cancelAnimationFrame(animId); window.removeEventListener('resize', init); };
+            }, []);
+        }
+
+        // ─── Confetti Burst ──────────────────────────────────────────
+        function ConfettiWrapper() {
+            const pieces = Array.from({ length: 50 }, (_, i) => ({
+                id: i,
+                left: `${rand(0, 100)}%`,
+                color: ['#10b981', '#a855f7', '#f59e0b', '#6366f1', '#ec4899', '#34d399'][i % 6],
+                duration: `${rand(1.5, 2.8)}s`,
+                delay: `${rand(0, 0.6)}s`,
+                width: `${rand(6, 14)}px`,
+                height: `${rand(6, 14)}px`,
+                borderRadius: i % 3 === 0 ? '50%' : '2px',
+            }));
+            return (
+                <div className="kb-confetti-wrapper">
+                    {pieces.map(p => (
+                        <div key={p.id} className="confetti-piece" style={{
+                            left: p.left, backgroundColor: p.color,
+                            width: p.width, height: p.height, borderRadius: p.borderRadius,
+                            animationDuration: p.duration, animationDelay: p.delay,
+                        }} />
+                    ))}
+                </div>
+            );
+        }
+
+        // ─── Header ──────────────────────────────────────────────────
+        function KodHeader() {
+            return (
+                <header className="kb-header">
+                    <div className="kb-logo">
+                        <div className="kb-logo-icon">💎</div>
+                        <span className="kb-logo-text">KODBANK</span>
+                    </div>
+                    <div className="kb-header-badge">● Secure</div>
+                </header>
+            );
+        }
+
+        // ─── PIN Dots ────────────────────────────────────────────────
+        function PinDots({ count }) {
+            return (
+                <div className="kb-pin-dots">
+                    {[0, 1, 2, 3].map(i => (
+                        <div key={i} className={`kb-pin-dot ${i < count ? 'filled' : ''}`} />
+                    ))}
+                </div>
+            );
+        }
+
+        // ─── Check Balance ───────────────────────────────────────────
+        function CheckBalance() {
+            const [pin, setPin] = useState('');
+            const [status, setStatus] = useState('idle');
+            const [shaking, setShaking] = useState(false);
+            const [showConf, setShowConf] = useState(false);
+
+            const handleKey = useCallback((key) => {
+                if (status === 'success') return;
+                if (key === '✕') { setPin(''); setStatus('idle'); return; }
+                if (key === '⌫') { setPin(p => p.slice(0, -1)); return; }
+                if (pin.length >= 4) return;
+
+                const next = pin + key;
+                setPin(next);
+
+                if (next.length === 4) {
+                    if (next === CORRECT_PIN) {
+                        setStatus('success');
+                        setShowConf(true);
+                        setTimeout(() => setShowConf(false), 3200);
+                    } else {
+                        setShaking(true);
+                        setStatus('error');
+                        setTimeout(() => { setShaking(false); setPin(''); setStatus('idle'); }, 900);
+                    }
+                }
+            }, [pin, status]);
+
+            if (status === 'success') {
+                return (
+                    <div>
+                        {showConf && <ConfettiWrapper />}
+                        <p className="kb-section-title">Account Overview</p>
+                        <p className="kb-section-subtitle">Your available balance as of today</p>
+                        <div className="kb-balance-card">
+                            <div className="kb-balance-label">Available Balance</div>
+                            <div className="kb-balance-amount">{BALANCE_INR}</div>
+                            <div className="kb-balance-sub">Updated just now • All amounts in INR</div>
+                        </div>
+                        <div className="kb-account-row">
+                            <span className="kb-account-label">Account</span>
+                            <span className="kb-account-value">{ACCOUNT_NO}</span>
+                        </div>
+                        <div className="kb-account-row">
+                            <span className="kb-account-label">IFSC</span>
+                            <span className="kb-account-value">{IFSC_CODE}</span>
+                        </div>
+                        <button id="btn-check-again" className="kb-btn kb-btn-ghost"
+                            onClick={() => { setPin(''); setStatus('idle'); }}>
+                            ← Back to PIN Entry
+                        </button>
+                    </div>
+                );
+            }
+
+            return (
+                <div>
+                    <p className="kb-section-title">Check Balance</p>
+                    <p className="kb-section-subtitle">Enter your 4-digit secure PIN to view your account balance.</p>
+
+                    <label className="kb-pin-label">Enter PIN</label>
+
+                    <div className={shaking ? 'shake' : ''}>
+                        <PinDots count={pin.length} />
+                    </div>
+
+                    {status === 'error' && (
+                        <div className="kb-error-msg">❌ Incorrect PIN. Please try again.</div>
+                    )}
+
+                    <div className="kb-keypad" style={{ marginTop: status === 'error' ? 20 : 8 }}>
+                        {KEYPAD_ROWS.flat().map((key, i) => (
+                            <button
+                                key={i}
+                                id={`keypad-${key === '✕' ? 'clear' : key === '⌫' ? 'del' : key}`}
+                                className={`kb-key${key === '⌫' ? ' key-delete' : ''}`}
+                                onClick={() => handleKey(key)}
+                                aria-label={key === '⌫' ? 'Backspace' : key === '✕' ? 'Clear' : key}
+                            >
+                                {key}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div style={{ marginTop: 8, textAlign: 'center' }}>
+                        <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                            🔒 Secured with 256-bit encryption
+                        </span>
+                    </div>
+                </div>
+            );
+        }
+
+        // ─── Transfer Money ──────────────────────────────────────────
+        function TransferMoney() {
+            const [account, setAccount] = useState('');
+            const [amount, setAmount] = useState('');
+            const [ifsc, setIfsc] = useState('');
+            const [name, setName] = useState('');
+            const [status, setStatus] = useState('idle');
+            const refNo = useRef(`KODB${Date.now().toString().slice(-8)}`);
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (!account || !amount || !ifsc || !name) return;
+                setStatus('loading');
+                setTimeout(() => setStatus('success'), 1800);
+            };
+
+            const formatted = amount
+                ? `₹${Number(String(amount).replace(/,/g, '')).toLocaleString('en-IN')}`
+                : '';
+
+            if (status === 'success') {
+                return (
+                    <div className="kb-success-card">
+                        <div className="kb-success-icon">✓</div>
+                        <p className="kb-success-title">Transfer Successful!</p>
+                        <p className="kb-success-subtitle">
+                            Funds sent to <strong style={{ color: 'var(--text-primary)' }}>{name}</strong>
+                        </p>
+                        <div className="kb-success-amount">{formatted}</div>
+                        <p className="kb-success-subtitle">has been debited from your account.</p>
+                        <p className="kb-success-ref">Ref No: <span>{refNo.current}</span></p>
+
+                        <div className="kb-divider" />
+
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                            {[
+                                { label: 'To Account', value: `•••• ${account.slice(-4)}` },
+                                { label: 'IFSC Code', value: ifsc.toUpperCase() },
+                                { label: 'Date & Time', value: new Date().toLocaleString('en-IN') },
+                            ].map(row => (
+                                <div key={row.label} className="kb-account-row">
+                                    <span className="kb-account-label">{row.label}</span>
+                                    <span className="kb-account-value">{row.value}</span>
+                                </div>
+                            ))}
+                        </div>
+
+                        <button id="btn-new-transfer" className="kb-btn kb-btn-primary" style={{ marginTop: 24 }}
+                            onClick={() => {
+                                setAccount(''); setAmount(''); setIfsc(''); setName('');
+                                setStatus('idle');
+                                refNo.current = `KODB${Date.now().toString().slice(-8)}`;
+                            }}>
+                            Make Another Transfer
+                        </button>
+                    </div>
+                );
+            }
+
+            return (
+                <div>
+                    <div className="kb-transfer-header">
+                        <div className="kb-transfer-icon">💸</div>
+                        <div>
+                            <p className="kb-section-title" style={{ marginBottom: 2 }}>Transfer Money</p>
+                            <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Instant IMPS transfer</p>
+                        </div>
+                    </div>
+
+                    <form id="transfer-form" onSubmit={handleSubmit} noValidate>
+                        <div className="kb-input-group">
+                            <label className="kb-input-label" htmlFor="bene-name">Beneficiary Name</label>
+                            <input id="bene-name" className="kb-input" type="text"
+                                placeholder="Full name as per bank"
+                                value={name} onChange={e => setName(e.target.value)} autoComplete="off" required />
+                        </div>
+
+                        <div className="kb-input-group">
+                            <label className="kb-input-label" htmlFor="account-number">Account Number</label>
+                            <input id="account-number" className="kb-input" type="text"
+                                placeholder="Enter 11–16 digit account number"
+                                value={account}
+                                onChange={e => setAccount(e.target.value.replace(/\D/g, '').slice(0, 16))}
+                                autoComplete="off" maxLength={16} required />
+                        </div>
+
+                        <div className="kb-input-group">
+                            <label className="kb-input-label" htmlFor="ifsc-code">IFSC Code</label>
+                            <input id="ifsc-code" className="kb-input" type="text"
+                                placeholder="e.g. HDFC0001234"
+                                value={ifsc} onChange={e => setIfsc(e.target.value.slice(0, 11))}
+                                autoComplete="off" style={{ textTransform: 'uppercase', letterSpacing: 1 }} required />
+                        </div>
+
+                        <div className="kb-input-group">
+                            <label className="kb-input-label" htmlFor="transfer-amount">Amount (₹)</label>
+                            <div className="kb-input-prefix">
+                                <span className="prefix-symbol">₹</span>
+                                <input id="transfer-amount" className="kb-input" type="number"
+                                    placeholder="0.00" min="1" max="100000"
+                                    value={amount} onChange={e => setAmount(e.target.value)} required />
+                            </div>
+                        </div>
+
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--text-muted)', marginBottom: 22, padding: '0 2px' }}>
+                            <span>Min: ₹1</span>
+                            <span>IMPS Limit: ₹1,00,000/day</span>
+                        </div>
+
+                        <button id="btn-transfer" type="submit" className="kb-btn kb-btn-primary"
+                            disabled={status === 'loading' || !account || !amount || !ifsc || !name}>
+                            {status === 'loading' ? 'Processing… ⏳' : 'Send Money →'}
+                        </button>
+                    </form>
+
+                    <div style={{ marginTop: 20, textAlign: 'center' }}>
+                        <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                            🔒 End-to-end encrypted • RBI Regulated Demo
+                        </span>
+                    </div>
+                </div>
+            );
+        }
+
+        // ─── Root App ────────────────────────────────────────────────
+        function App() {
+            const [tab, setTab] = useState('balance');
+            useParticles();
+
+            return (
+                <>
+                    <KodHeader />
+                    <main className="kb-card">
+                        <nav className="kb-tabs" role="tablist">
+                            <button id="tab-balance" role="tab"
+                                className={`kb-tab${tab === 'balance' ? ' active' : ''}`}
+                                onClick={() => setTab('balance')}>
+                                💰 Check Balance
+                            </button>
+                            <button id="tab-transfer" role="tab"
+                                className={`kb-tab${tab === 'transfer' ? ' active' : ''}`}
+                                onClick={() => setTab('transfer')}>
+                                💸 Transfer Money
+                            </button>
+                        </nav>
+                        {tab === 'balance' ? <CheckBalance /> : <TransferMoney />}
+                    </main>
+                    <footer className="kb-footer">
+                        <p className="kb-footer-text">
+                            © 2025 <span>KODBANK</span> · All Rights Reserved
+                        </p>
+                    </footer>
+                </>
+            );
+        }
+
+        // ─── Mount ───────────────────────────────────────────────────
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+
+</html>
